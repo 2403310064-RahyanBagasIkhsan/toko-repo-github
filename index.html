@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HELLFIRE ROCK STORE | Kaos Band, Kaset, Vinyl & Gitar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-panel: #131318;
+            --bg-card: #1a1a22;
+            --crimson: #e11d48;
+            --crimson-hover: #be123c;
+            --amber: #f59e0b;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            background-image: radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.14) 0%, transparent 45%);
+        }
+
+        h1, h2, .rock-font { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; }
+
+        /* Navbar */
+        header {
+            background: rgba(9, 9, 11, 0.94);
+            backdrop-filter: blur(12px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 3px; }
+        .logo span { color: var(--crimson); }
+
+        .cart-btn {
+            background: var(--crimson);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.3rem;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .cart-btn:hover { background: var(--crimson-hover); }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 3.5rem 5% 2.5rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(180deg, rgba(225, 29, 72, 0.12) 0%, transparent 100%);
+        }
+        .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 0.5rem; }
+        .hero h1 span { color: var(--crimson); }
+        .hero p { color: var(--text-muted); max-width: 620px; margin: 0 auto 1.5rem; }
+
+        .search-input {
+            width: 100%;
+            max-width: 420px;
+            padding: 0.75rem 1.1rem;
+            background: var(--bg-panel);
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+        }
+        .search-input:focus { outline: none; border-color: var(--crimson); }
+
+        /* Category Filter */
+        .container { max-width: 1260px; margin: 2rem auto 5rem; padding: 0 5%; }
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+        .filter-btn {
+            background: var(--bg-panel);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 0.55rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--crimson);
+            color: white;
+            border-color: var(--crimson);
+        }
+
+        /* Product Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1.7rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--crimson);
+            box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+        }
+
+        /* Kotak Foto Produk */
+        .art-box {
+            height: 245px;
+            background: #111116;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+        .art-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .card:hover .art-box img { transform: scale(1.06); }
+
+        .cat-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(9, 9, 11, 0.88);
+            border: 1px solid var(--crimson);
+            color: #fda4af;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.22rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .card-body {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .item-sub { color: var(--amber); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+        .item-title { font-size: 1.45rem; color: #ffffff; margin: 0.15rem 0 0.5rem; line-height: 1.15; }
+        .item-desc { color: var(--text-muted); font-size: 0.85rem; line-height: 1.55; margin-bottom: 1rem; flex-grow: 1; }
+        .item-price { font-size: 1.2rem; font-weight: 800; color: var(--crimson); margin-bottom: 0.9rem; }
+
+        .controls { display: flex; gap: 0.5rem; }
+        .opt-select {
+            background: var(--bg-dark);
+            color: white;
+            border: 1px solid #3f3f46;
+            border-radius: 6px;
+            padding: 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .add-btn {
+            flex-grow: 1;
+            background: var(--crimson);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.65rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .add-btn:hover { background: var(--crimson-hover); }
+
+        /* Modal Keranjang */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            z-index: 200;
+        }
+        .modal-box {
+            background: var(--bg-panel);
+            border: 1px solid var(--crimson);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            padding: 1.8rem;
+        }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.8rem; margin-bottom: 1rem; }
+        .cart-items { max-height: 250px; overflow-y: auto; margin-bottom: 1rem; }
+        .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+        .checkout-btn { width: 100%; background: var(--crimson); color: white; border: none; padding: 0.8rem; border-radius: 6px; font-weight: 700; cursor: pointer; margin-top: 0.8rem; }
+
+        footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HELLFIRE<span>ROCK</span></div>
+        <button class="cart-btn" onclick="toggleCart()">🛒 Keranjang (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <section class="hero">
+        <h1>ROCK & METAL <span>GEAR STORE</span></h1>
+        <p>Pusat perlengkapan rock terlengkap: Kaos Band Official, Kaset Pita & Vinyl Klasik, Gitar Elektrik, hingga Jaket Kulit & Aksesoris Panggung.</p>
+        <input type="text" id="search-box" class="search-input" placeholder="Cari kaos, kaset, vinyl, atau gitar..." oninput="renderStore()">
+    </section>
+
+    <main class="container">
+        <div class="filters">
+            <button class="filter-btn active" onclick="setCat('all', this)">Semua Produk (11)</button>
+            <button class="filter-btn" onclick="setCat('Kaos Band', this)">👕 Kaos Band</button>
+            <button class="filter-btn" onclick="setCat('Kaset & Vinyl', this)">📼 Kaset & Vinyl</button>
+            <button class="filter-btn" onclick="setCat('Gitar & Gear', this)">🎸 Gitar & Efek</button>
+            <button class="filter-btn" onclick="setCat('Aksesoris', this)">🧥 Jaket & Aksesoris</button>
+        </div>
+
+        <div class="grid" id="store-grid"></div>
+    </main>
+
+    <!-- Modal Keranjang -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 style="font-size: 1.6rem;">Keranjang Belanja</h2>
+                <button onclick="toggleCart()" style="background:none; border:none; color:white; font-size:1.6rem; cursor:pointer;">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items"></div>
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem;">
+                <span>Total:</span>
+                <span id="cart-total" style="color:var(--crimson);">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout Pesanan</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 HELLFIRE ROCK STORE • Kaos Band, Kaset Musik & Perlengkapan Gitar • Deployed on Vercel
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1, category: "Kaos Band", brand: "Guns N' Roses",
+                name: "Appetite Skull Rock Tee",
+                price: 245000, options: ["S", "M", "L", "XL"],
+                image: "gnr.jpg",
+                desc: "Kaos hitam katun combed 24s dengan sablon plastisol bergambar ikon tengkorak klasik era 1987."
+            },
+            {
+                id: 2, category: "Kaos Band", brand: "Nirvana",
+                name: "In Utero Grunge Wash Tee",
+                price: 235000, options: ["S", "M", "L", "XL"],
+                image: "nirvana.webp",
+                desc: "Kaos abu-abu washed bergaya vintage Seattle grunge dengan bahan lembut dan potongan oversized."
+            },
+            {
+                id: 3, category: "Kaos Band", brand: "AC/DC",
+                name: "High Voltage Lightning Tee",
+                price: 240000, options: ["S", "M", "L", "XL"],
+                image: "acdc.jpg",
+                desc: "Kaos rock klasik bertema album Back in Black dengan aksen petir merah dan emas."
+            },
+            {
+                id: 4, category: "Kaset & Vinyl", brand: "Nirvana",
+                name: "Kaset Pita Nevermind (1991)",
+                price: 165000, options: ["Segel Baru", "Vintage Mint"],
+                image: "kasetnirvana.jpg",
+                desc: "Kaset pita analog resmi album Nevermind berisi 12 lagu klasik termasuk Smells Like Teen Spirit."
+            },
+            {
+                id: 5, category: "Kaset & Vinyl", brand: "Guns N' Roses",
+                name: "Kaset Pita Appetite Edition",
+                price: 175000, options: ["Segel Baru", "Vintage Mint"],
+                image: "kasetgnr.jpg",
+                desc: "Kaset pita kolektor dengan kualitas audio analog hangat, lengkap dengan buklet lirik lipat."
+            },
+            {
+                id: 6, category: "Kaset & Vinyl", brand: "Queen",
+                name: "Kaset & Vinyl Queen Classics",
+                price: 580000, options: ["Kaset Pita", "180g Black Vinyl"],
+                image: "kasetqueen.jpg",
+                desc: "Koleksi rilisan fisik album klasik Queen dengan kualitas suara analog jernih untuk kolektor."
+            },
+            {
+                id: 7, category: "Kaset & Vinyl", brand: "Pink Floyd",
+                name: "Kaset & Vinyl Dark Side of the Moon",
+                price: 620000, options: ["Kaset Pita", "180g Remastered"],
+                image: "kasetpinkfloyd.jpg",
+                desc: "Rilisan fisik edisi remastered lengkap dengan artwork prisma ikonik Pink Floyd."
+            },
+            {
+                id: 8, category: "Gitar & Gear", brand: "Gibson Style",
+                name: "Gitar Elektrik Les Paul Sunburst",
+                price: 4850000, options: ["Cherry Sunburst", "Ebony Black"],
+                image: "guitar1.jpg",
+                desc: "Gitar elektrik bodi mahogany dengan pickup dual humbucker bertenaga untuk solo rock & blues."
+            },
+            {
+                id: 9, category: "Gitar & Gear", brand: "Fender Style",
+                name: "Gitar Elektrik Stratocaster",
+                price: 4200000, options: ["Olympic White", "Sonic Blue"],
+                image: "guitar2.jpg",
+                desc: "Gitar elektrik dengan 3 pickup single-coil jernih, cocok untuk genre grunge, indie, dan classic rock."
+            },
+            {
+                id: 10, category: "Gitar & Gear", brand: "Stompbox FX",
+                name: "Pedal Efek Overdrive & Distortion",
+                price: 890000, options: ["Heavy Distortion"],
+                image: "pedaefeck.jpg",
+                desc: "Pedal efek gitar analog berbahan logam kokoh untuk menghasilkan suara distorsi tebal dan garang."
+            },
+            {
+                id: 11, category: "Aksesoris", brand: "Rock Apparel",
+                name: "Jaket Kulit Biker Rock Studded",
+                price: 750000, options: ["M", "L", "XL"],
+                image: "jaketkulit.jpg",
+                desc: "Jaket kulit sintetis premium bergaya biker rock tahun 80-an dengan ritsleting logam asimetris."
+            }
+        ];
+
+        let activeCategory = 'all';
+        let cart = [];
+
+        function formatRupiah(num) {
+            return "Rp " + num.toLocaleString("id-ID");
+        }
+
+        function setCat(cat, btn) {
+            activeCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderStore();
+        }
+
+        function renderStore() {
+            const grid = document.getElementById('store-grid');
+            const query = document.getElementById('search-box').value.toLowerCase().trim();
+            grid.innerHTML = '';
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const matchSearch = p.name.toLowerCase().includes(query) ||
+                                    p.brand.toLowerCase().includes(query) ||
+                                    p.category.toLowerCase().includes(query) ||
+                                    p.desc.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#a1a1aa; padding:2rem;">Produk tidak ditemukan.</p>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const optsHTML = p.options.map(o => `<option value="${o}">${o}</option>`).join('');
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="art-box">
+                            <span class="cat-badge">${p.category}</span>
+                            <img src="${p.image}" alt="${p.name}">
+                        </div>
+                        <div class="card-body">
+                            <div class="item-sub">${p.brand}</div>
+                            <h2 class="item-title">${p.name}</h2>
+                            <p class="item-desc">${p.desc}</p>
+                            <div class="item-price">${formatRupiah(p.price)}</div>
+                            <div class="controls">
+                                <select class="opt-select" id="opt-${p.id}">${optsHTML}</select>
+                                <button class="add-btn" onclick="addToCart(${p.id})">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            const selectedOpt = document.getElementById(`opt-${id}`).value;
+            cart.push({ ...prod, selectedOpt });
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const list = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="color:#a1a1aa; font-size:0.9rem;">Keranjang belanja masih kosong.</p>`;
+                totalEl.innerText = "Rp 0";
+                return;
+            }
+
+            let total = 0;
+            list.innerHTML = '';
+            cart.forEach((item, i) => {
+                total += item.price;
+                list.innerHTML += `
+                    <div class="cart-row">
+                        <div>
+                            <strong>${item.name}</strong> (${item.selectedOpt})<br>
+                            <small style="color:#a1a1aa;">${formatRupiah(item.price)}</small>
+                        </div>
+                        <button onclick="removeCart(${i})" style="background:none; border:none; color:#e11d48; font-weight:700; cursor:pointer;">Hapus</button>
+                    </div>
+                `;
+            });
+            totalEl.innerText = formatRupiah(total);
+        }
+
+        function removeCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Keranjang Anda masih kosong!");
+                return;
+            }
+            alert("Terima kasih! Pesanan perlengkapan rock Anda sedang diproses.");
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        window.onclick = function(e) {
+            if (e.target === document.getElementById('cart-modal')) toggleCart();
+        };
+
+        renderStore();
+        updateCart();
+    </script>
+</body>
+</html>
